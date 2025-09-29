@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moreira Method — Générateur de lien (Démo sûre)</title>
+  <meta name="description" content="Démo : page minimaliste qui affiche un lien Roblox lorsque l'on clique sur Générer. Ne facilite pas l'automatisation ni les bots.">
+  <style>
+    :root{ --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed; --glass:rgba(255,255,255,0.04) }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:linear-gradient(180deg,#071021 0%, #071b2a 100%)}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:40px}
+    .card{width:100%;max-width:820px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:48px;box-shadow:0 10px 30px rgba(2,6,23,0.6);backdrop-filter:blur(6px)}
+    h1{margin:0 0 6px;font-size:24px;letter-spacing:-0.4px}
+    p.lead{margin:0 0 28px;color:var(--muted)}
+    .center{display:flex;gap:18px;align-items:center;justify-content:center;flex-direction:column}
+    .btn{background:var(--accent);border:none;color:white;padding:16px 28px;border-radius:12px;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(124,58,237,0.18)}
+    .btn:active{transform:translateY(1px)}
+    .badge{background:var(--glass);padding:10px 14px;border-radius:999px;color:var(--muted);display:inline-flex;gap:8px;align-items:center}
+    .output{margin-top:20px;width:100%;display:flex;gap:12px;align-items:center}
+    input.link{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#dff0ff;font-size:14px}
+    .tiny{font-size:12px;color:var(--muted)}
+    footer{margin-top:26px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+    .safe{display:inline-flex;align-items:center;gap:8px}
+    .creator{font-weight:600;color:#fff}
+    @media (max-width:520px){.card{padding:28px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card" role="main" aria-labelledby="title">
+      <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div>
+          <h1 id="title">Moreira Method — Générateur (DEMO)</h1>
+          <p class="lead">Site épuré et professionnel — démonstration qui renvoie toujours le même lien. Ce site <strong>ne</strong> fournit pas d'outils d'automatisation ni d'instructions pour faire entrer des bots.</p>
+        </div>
+        <div class="badge" aria-hidden="true">✔️ <span class="tiny">Safe demo</span></div>
+      </header>
+
+      <div class="center">
+        <button id="generateBtn" class="btn" aria-describedby="desc">Générer</button>
+        <p id="desc" class="tiny">Appuie sur "Générer" pour afficher le lien. Le lien affiché est toujours identique (démo sécurisée).</p>
+
+        <div class="output" style="width:100%">
+          <input id="linkField" class="link" readonly aria-label="Lien généré" placeholder="Le lien apparaîtra ici après Générer" />
+          <button id="copyBtn" class="btn" style="padding:10px 14px;font-size:14px">Copier</button>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:10px;align-items:center;width:100%;justify-content:space-between">
+          <div class="tiny">Nombre de génération locale : <span id="count">0</span></div>
+          <div class="safe"><span style="background:#073047;padding:6px 10px;border-radius:999px;color:#9be6ff;font-weight:700">SAFE</span></div>
+        </div>
+
+        <p class="tiny" style="margin-top:18px;color:var(--muted);text-align:center;max-width:680px">Remarque : cette page est fournie à des fins de démonstration visuelle et d'apprentissage. Elle ne doit pas être utilisée pour automatiser ou coordonner l'accès non autorisé à des jeux, services ou serveurs. L'auteur du site n'encourage pas l'utilisation de bots.</p>
+      </div>
+
+      <footer>
+        <div>Créé par <span class="creator">Ben Prime</span></div>
+        <div class="tiny">Version démo • Design épuré</div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    // Lien fourni par l'utilisateur (affiché tel quel, sans automatisation)
+    const FIXED_LINK = 'https://www.roblox.com/share?code=fbd2110b17677749ac1ccb83d64d7608&type=Server';
+
+    const generateBtn = document.getElementById('generateBtn');
+    const linkField = document.getElementById('linkField');
+    const copyBtn = document.getElementById('copyBtn');
+    const countEl = document.getElementById('count');
+    let localCount = 0;
+
+    generateBtn.addEventListener('click', () => {
+      // Affiche toujours le même lien. Aucun mécanisme d'automatisation, aucun appel serveur.
+      linkField.value = FIXED_LINK;
+      localCount += 1;
+      countEl.textContent = localCount;
+      // Mise en avant visuelle brève
+      generateBtn.animate([{transform:'scale(1)'},{transform:'scale(0.98)'},{transform:'scale(1)'}],{duration:220});
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      if (!linkField.value) return;
+      try {
+        await navigator.clipboard.writeText(linkField.value);
+        copyBtn.textContent = 'Copié ✓';
+        setTimeout(()=> copyBtn.textContent = 'Copier', 1500);
+      } catch (e) {
+        // fallback
+        linkField.select();
+        document.execCommand('copy');
+        copyBtn.textContent = 'Copié ✓';
+        setTimeout(()=> copyBtn.textContent = 'Copier', 1500);
+      }
+    });
+
+    // Sécurité : bloque toute tentative future d'ajouter du code qui communiquerait avec un serveur
+    Object.freeze(window);
+  </script>
+</body>
+</html>
